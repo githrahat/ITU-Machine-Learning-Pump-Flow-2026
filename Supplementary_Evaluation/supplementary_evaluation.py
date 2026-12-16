@@ -14,6 +14,7 @@ from sklearn.linear_model import LinearRegression,Ridge
 from threadpoolctl import threadpool_limits
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'M1_M2_final'))
 from compare import predict,rmse
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent / 'M3_Final'))
 from M3 import make_features
 from task1 import make_features as linear_features
 from models import CustomDecisionTreeRegressor,CustomMLPRegressor

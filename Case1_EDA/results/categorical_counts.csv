@@ -1,0 +1,5 @@
+dataset,feature,value,count
+train,pump_id,99223468_model_01,480
+train,operating_state,stable,480
+test,pump_id,99223468_model_01,120
+test,operating_state,stable,120

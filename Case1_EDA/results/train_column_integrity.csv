@@ -1,0 +1,9 @@
+,dtype,missing,unique
+pump_id,str,0,1
+elapsed_s,float64,0,480
+operating_state,str,0,1
+speed_rpm,float64,0,480
+power_w,float64,0,480
+inlet_pressure_bar,float64,0,480
+outlet_pressure_bar,float64,0,480
+flow_m3_h,float64,0,480

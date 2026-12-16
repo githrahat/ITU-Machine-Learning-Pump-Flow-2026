@@ -77,8 +77,8 @@ def locate_data_dir(script: Path, user_data_dir: Path | None) -> Path:
             raise FileNotFoundError(f"Missing train1.csv or test1.csv in {user_data_dir}")
         return user_data_dir
     guesses = [script.parent, script.parent.parent, script.parent.parent.parent,
-               script.parent.parent.parent / "DSA_M1_M2", Path.cwd(),
-               Path.cwd() / "DSA_M1_M2"]
+               script.parent.parent.parent / "Data", Path.cwd(),
+               Path.cwd() / "Data"]
     for folder in guesses:
         if all((folder / f).is_file() for f in ("train1.csv", "test1.csv")):
             return folder

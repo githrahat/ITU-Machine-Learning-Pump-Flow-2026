@@ -11,6 +11,9 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.metrics import mean_absolute_error,mean_squared_error,r2_score
 from threadpoolctl import threadpool_limits
 from models import CustomDecisionTreeRegressor,CustomMLPRegressor
+from pathlib import Path as _Path
+import sys
+sys.path.insert(0,str(_Path(__file__).resolve().parent.parent / 'M3_Final'))
 from M3 import make_features,load_data,GRID
 from task1 import make_features as linear_features
 

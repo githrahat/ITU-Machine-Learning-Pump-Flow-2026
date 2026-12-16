@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+Case2_M4/notebooks/m4_grid_search.joblib
+Case2_M4/notebooks/m4_random_forest.joblib

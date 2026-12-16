@@ -1,0 +1,6 @@
+{
+  "tree_reference_max_difference": 7.105427357601002e-15,
+  "tree_depth": 3,
+  "gradient_max_absolute_error": 3.155660385778525e-10,
+  "nn_reference_max_difference": 2.7755575615628914e-16
+}

@@ -11,7 +11,6 @@ from sklearn.pipeline import make_pipeline
 from sklearn.svm import SVR
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression,Ridge
-from sklearn.neighbors import NearestNeighbors
 from threadpoolctl import threadpool_limits
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'M1_M2_final'))
 from compare import predict,rmse
@@ -33,18 +32,7 @@ def main():
    F=(L if name=='Task1' else X).to_numpy(); record(rows,name,'shuffled_saved',[selected[name][f'fold{i+1}'] for i in range(5)])
    for label,splits in [('expanding_time',chrono),('blocked_equal_size',blocked)]: record(rows,name,label,scores(name,par,F,splits))
   save(rows,'validation_sensitivity'); print('validation done',flush=True)
-  ed=[]
-  for label,d in [('train',tr),('test',te)]:
-   f=make_features(d); f['flow_m3_h']=d.flow_m3_h
-   for c in f: ed.append(dict(dataset=label,feature=c,min=f[c].min(),max=f[c].max(),mean=f[c].mean(),sd=f[c].std(),missing=f[c].isna().sum()))
-  save(ed,'distributions'); save([dict(feature=c,lag1=tr.sort_values('elapsed_s')[c].autocorr()) for c in ['speed_rpm','power_w','flow_m3_h']]+[dict(feature='delta_p_bar',lag1=X.iloc[order].delta_p_bar.autocorr())],'autocorrelation')
-  s=StandardScaler().fit(X.iloc[:,:3]); xt=s.transform(X.iloc[:,:3]); xv=s.transform(V.iloc[:,:3]); nn=NearestNeighbors(n_neighbors=2).fit(xt); dtrain=nn.kneighbors(xt)[0][:,1]; dtest=nn.kneighbors(xv,n_neighbors=1)[0][:,0]; save([dict(train_nn_median=np.median(dtrain),test_nn_median=np.median(dtest),test_outside_raw_range=((V.iloc[:,:3]<X.iloc[:,:3].min())|(V.iloc[:,:3]>X.iloc[:,:3].max())).any(axis=1).sum(),condition_number=np.linalg.cond(StandardScaler().fit_transform(L)),train_duplicates=tr.duplicated().sum(),test_duplicates=te.duplicated().sum(),train_missing=tr.isna().sum().sum(),test_missing=te.isna().sum().sum())],'coverage')
-  n=tr.speed_rpm/1000; dp=X.delta_p_bar; fig,ax=plt.subplots(2,3,figsize=(12,7));
-  for a0,z,w,xlab,ylab in zip(ax.ravel(),[n,n,n,tr.flow_m3_h,n,tr.elapsed_s],[y,dp,tr.power_w,dp,y/n,y],['Speed (krpm)']*3+['Flow','Speed (krpm)','Elapsed (s)'],['Flow','Pressure rise (bar)','Power (W)','Pressure rise (bar)','Q/n','Flow']): a0.scatter(z,w,c=n,s=9);a0.set(xlabel=xlab,ylabel=ylab)
-  fig.tight_layout();fig.savefig(o/'physics_eda.png',dpi=150);plt.close(fig)
-  fig,ax=plt.subplots(1,3,figsize=(10,3));
-  for a0,c in zip(ax,X.columns[:3]): a0.hist(X[c],bins=20,density=True,alpha=.5,label='train');a0.hist(V[c],bins=20,density=True,alpha=.5,label='test');a0.set_title(c);a0.legend()
-  fig.tight_layout();fig.savefig(o/'coverage.png',dpi=150);plt.close(fig)
+  dp=X.delta_p_bar
   # Fixed hyperparameter ablation: not a separately optimized comparison.
   raw=X.iloc[:,:3].to_numpy(); affinity=np.column_stack([raw,dp/n**2,tr.power_w/n**3]); rows=[]
   for name in ['M1','M2','M3']:
@@ -61,14 +49,14 @@ def main():
     def model(): return RandomForestRegressor(**par,random_state=42,n_jobs=1) if name=='RF' else make_pipeline(StandardScaler(),SVR(**par) if name=='SVR' else Ridge(**par))
     F=L.to_numpy() if name=='Ridge' else X.to_numpy(); errs=[rmse(y[v],model().fit(F[t],y[t]).predict(F[v])) for t,v in folds];record(rows,name,json.dumps(par),errs)
   save(rows,'alternative_models');print('alternatives done',flush=True)
- pred=pd.read_csv(root.parent/'M1_M2_final/results/predictions.csv'); assert np.allclose(pred.actual,te.flow_m3_h); rows=[]; bins=np.quantile(y,[1/3,2/3]); groups=np.digitize(pred.actual,bins)
- fig,ax=plt.subplots(2,2,figsize=(9,7));
- for a0,name in zip(ax.ravel(),params):
-  r=pred.actual-pred[name];a0.scatter(pred.actual,r,s=12);a0.axhline(0,color='black');a0.set(title=name,xlabel='Actual flow',ylabel='Residual');
+ pred=pd.read_csv(root.parent/'M3_Final/results/predictions.csv'); assert np.allclose(pred.actual,te.flow_m3_h); rows=[]; bins=np.quantile(y,[1/3,2/3]); groups=np.digitize(pred.actual,bins)
+ fig,ax=plt.subplots(2,3,figsize=(13,8),sharex=True,sharey=True);
+ for a0,name in zip(ax.ravel(),['Task1','M1','M2','M3a','M3b']):
+  r=pred.actual-pred[name];a0.scatter(pred.actual,r,s=12);a0.axhline(0,color='black');a0.set(title=name,xlabel='Actual flow (m3/h)',ylabel='Residual (m3/h)');
   for g in range(3):
    z=r[groups==g];rows.append(dict(model=name,region=['low','medium','high'][g],n=len(z),mae=abs(z).mean(),rmse=np.sqrt(np.mean(z*z)),bias=z.mean()))
- save(rows,'regional_errors');fig.tight_layout();fig.savefig(o/'residuals.png',dpi=150);plt.close(fig)
- e2=(pred.actual-pred.M2).to_numpy();e3=(pred.actual-pred.M3).to_numpy();rows=[]
+ save(rows,'regional_errors');ax.ravel()[-1].set_visible(False);fig.tight_layout();fig.savefig(o/'residuals.png',dpi=150);plt.close(fig)
+ e2=(pred.actual-pred.M2).to_numpy();e3=(pred.actual-pred.M3a).to_numpy();rows=[]
  for block in [1,5,10]:
   ix=np.argsort(te.elapsed_s);u=e2[ix];v=e3[ix];idx=(rng.integers(0,len(u),size=(10000,int(np.ceil(len(u)/block)),1))+np.arange(block))%len(u);idx=idx.reshape(10000,-1)[:,:len(u)];diff=np.sqrt(np.mean(u[idx]**2,axis=1))-np.sqrt(np.mean(v[idx]**2,axis=1));rows.append(dict(block=block,observed=np.sqrt(np.mean(u*u))-np.sqrt(np.mean(v*v)),lower=np.quantile(diff,.025),upper=np.quantile(diff,.975)))
  save(rows,'paired_bootstrap')

@@ -2,6 +2,19 @@
 
 Case 1 | Task 2 | Pump Flow Prediction
 
+
+## File Structure
+
+| File | Description |
+|---|---|
+| `M3.py` | M3a: Histogram Gradient Boosting, feature engineering, model training and evaluation. |
+| `finalize.py` | M3b: Support Vector Regression, hyperparameter selection, convergence checks and final Case 1 model comparison. |
+| `comparison.csv` | Input performance metrics from the preceding Case 1 models. |
+| `predictions.csv` | Input test predictions from the preceding Case 1 models. |
+| `results/` | Final model comparison, predictions, hyperparameter search results and evaluation outputs. |
+| `requirements.txt` | Python dependencies required for the M3 implementations. |
+| `README.md` | Documentation and execution instructions. |
+
 ## Overview
 
 Two additional machine learning models are evaluated for pump flow prediction:

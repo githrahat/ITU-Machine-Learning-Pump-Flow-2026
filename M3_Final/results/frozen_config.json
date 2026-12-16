@@ -1,0 +1,11 @@
+{
+  "params": {
+    "C": 6000,
+    "gamma": "scale",
+    "epsilon": 0.2
+  },
+  "tol": 0.01,
+  "max_iter": 2000000,
+  "cv_rmse": 0.6885353519381102,
+  "train_sha256": "0e5373ec344546770274ceff9af1aa4949cba7982d5ba2451af35a02b014b3d9"
+}

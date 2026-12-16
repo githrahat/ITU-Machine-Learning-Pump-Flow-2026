@@ -118,7 +118,3 @@ The Random Forest model was selected using group-based cross-validation to accou
 - Supplementary training experiments may reuse previously generated results and have not all been independently recomputed in the new environment.
 - The Case 1 test dataset was inspected during earlier development and should not be interpreted as a completely untouched holdout.
 - Original group implementations are preserved in the Archive directory for historical reference.
-
-## Generative AI Acknowledgement
-
-Generative AI assisted with code development, debugging, evaluation, documentation and repository restructuring. The group is responsible for reviewing, validating and interpreting the submitted work.

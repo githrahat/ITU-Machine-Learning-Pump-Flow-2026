@@ -2,7 +2,7 @@
   "seed": 42,
   "cv": "KFold(5, shuffle=True)",
   "selection_rule": "smallest model within 1 SE of minimum mean CV RMSE",
-  "scikit_learn_version": "1.8.0",
+  "scikit_learn_version": "1.10.0",
   "selected_terms": [
     "n1_Q1",
     "n1_Q2",

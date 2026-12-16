@@ -1,2 +1,2 @@
 train_nn_median,test_nn_median,test_outside_raw_range,condition_number,train_duplicates,test_duplicates,train_missing,test_missing
-0.06691120828414072,0.05522814872746348,0,552.5085486631708,0,0,0,0
+0.06691120828414024,0.0552281487274632,0,552.5085486631716,0,0,0,0

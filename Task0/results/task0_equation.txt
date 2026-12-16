@@ -1,0 +1,14 @@
+P_hat [W] = sum(alpha_ij * (n_krpm)^i * (Q_m3h)^j)
+All terms not listed have coefficient zero.
+alpha_00 = 34.0171687638
+alpha_11 = 4.65823477776
+alpha_12 = -0.420067507189
+alpha_22 = 0.193054043265
+alpha_23 = -0.001694550454
+alpha_30 = 7.77563989338
+alpha_31 = 0.300054340243
+alpha_32 = -0.0243728384803
+alpha_33 = 0.000281248757882
+
+n_krpm = speed_rpm / 1000.
+Physical-form caveat: this is a statistical estimate, not proof of the true generating law.

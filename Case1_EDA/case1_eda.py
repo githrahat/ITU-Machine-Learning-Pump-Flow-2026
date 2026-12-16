@@ -15,8 +15,8 @@ from sklearn.neighbors import NearestNeighbors
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data-dir', type=Path, default=Path(__file__).resolve().parent/'Data')
-    parser.add_argument('--output-dir', type=Path, default=Path(__file__).resolve().parent/'case1_eda_results')
+    parser.add_argument('--data-dir', type=Path, default=Path(__file__).resolve().parent.parent/'Data')
+    parser.add_argument('--output-dir', type=Path, default=Path(__file__).resolve().parent/'results')
     args = parser.parse_args()
     out = args.output_dir
     out.mkdir(parents=True, exist_ok=True)

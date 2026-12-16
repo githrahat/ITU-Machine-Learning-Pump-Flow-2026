@@ -51,7 +51,7 @@ def main():
     parser.add_argument('--data-dir', type=Path)
     parser.add_argument('--output-dir', type=Path, default=here / 'results')
     args = parser.parse_args()
-    candidates = [here, here.parent / 'DSA_M1_M2', here.parent, Path.cwd()]
+    candidates = [here, here.parent / 'Data', here.parent, Path.cwd()]
     data = args.data_dir or next((p for p in candidates if all((p / f).is_file() for f in ['train1.csv', 'test1.csv'])), None)
     if data is None:
         parser.error('Could not locate train1.csv and test1.csv; specify --data-dir')

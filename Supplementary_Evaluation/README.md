@@ -18,7 +18,7 @@ This folder contains additional model evaluation and robustness experiments for 
 
 From the repository root:
 
-`python Supplementary_Evaluation/supplementary_evaluation.py --data-dir DSA_M1_M2`
+`python Supplementary_Evaluation/supplementary_evaluation.py --data-dir Data`
 
 Required libraries: NumPy, pandas, scikit-learn, Matplotlib and threadpoolctl.
 
